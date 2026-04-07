@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: data-processor
+  namespace: astrostream
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: data-processor
+  template:
+    metadata:
+      labels:
+        app: data-processor
+    spec:
+      containers:
+      - name: data-processor
+        image: gcr.io/astrostream-project/data-processor:latest  # Replace with actual image
+        ports:
+        - containerPort: 8080
+        env:
+        - name: PUBSUB_TOPIC
+          value: "astrostream-ingestion-topic"
+        - name: BIGQUERY_DATASET
+          value: "astrostream_data"
