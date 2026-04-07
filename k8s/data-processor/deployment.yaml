@@ -15,7 +15,8 @@ spec:
     spec:
       containers:
       - name: data-processor
-        image: gcr.io/astrostream-project/data-processor:latest  # Replace with actual image
+        image: data-processor:latest
+        imagePullPolicy: Never
         ports:
         - containerPort: 8080
         env:
@@ -23,3 +24,5 @@ spec:
           value: "astrostream-ingestion-topic"
         - name: BIGQUERY_DATASET
           value: "astrostream_data"
+        - name: PUBSUB_EMULATOR_HOST
+          value: "host.docker.internal:8085"
